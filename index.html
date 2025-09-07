@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Game Room</title>
+  <style>
+    body {
+      background-color: black;
+      color: #00ff00;
+      font-family: monospace;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+    h1 { margin-bottom: 2rem; }
+    .game-menu, .game {
+      display: none;
+      margin-top: 2rem;
+    }
+    .btn {
+      display: block;
+      margin: 1rem auto;
+      padding: 1rem;
+      border: 2px solid #00ff00;
+      background: black;
+      color: #00ff00;
+      width: 250px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .btn:hover { background: #00ff00; color: black; }
+    #key {
+      width: 12px;
+      height: 12px;
+      background: white;
+      position: absolute;
+      top: 85%;
+      left: 75%;
+      cursor: pointer;
+      border: 1px solid #00ff00;
+    }
+    iframe {
+      width: 80%;
+      height: 600px;
+      border: 2px solid #00ff00;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🕹️ Secret Game Room 🕹️</h1>
+
+  <!-- Hidden Key -->
+  <div id="key" title="Click to unlock games"></div>
+
+  <!-- Game Menu -->
+  <div class="game-menu" id="game-menu">
+    <h2>Select Your Game</h2>
+    <button class="btn" onclick="showGame('slot')">🎰 Flaming Crates Slot</button>
+    <button class="btn" onclick="showGame('roulette')">🎲 247 Roulette</button>
+    <button class="btn" onclick="showGame('r6s')">🎮 R6S Skin Pack Opener</button>
+    <button class="btn" onclick="backToDashboard()">← Back to Dashboard</button>
+  </div>
+
+  <!-- Slot Game -->
+  <div class="game" id="slot-game">
+    <h2>🎰 Flaming Crates Slot</h2>
+    <iframe src="https://www.freeslots.com/Slot503.htm"></iframe>
+    <button class="btn" onclick="returnToMenu()">Back to Game Menu</button>
+  </div>
+
+  <!-- Roulette Game -->
+  <div class="game" id="roulette-game">
+    <h2>🎲 247 Roulette</h2>
+    <iframe src="https://www.247roulette.org"></iframe>
+    <button class="btn" onclick="returnToMenu()">Back to Game Menu</button>
+  </div>
+
+  <!-- R6S Skin Pack Opener -->
+  <div class="game" id="r6s-game">
+    <h2>🎮 R6S Skin Pack Opener</h2>
+    <iframe src="https://r6s.skin/packs"></iframe>
+    <button class="btn" onclick="returnToMenu()">Back to Game Menu</button>
+  </div>
+
+  <script>
+    // Unlock Game Menu
+    document.getElementById('key').onclick = function() {
+      document.getElementById('game-menu').style.display = 'block';
+      alert("Secret Game Room Unlocked! 🎮");
+      this.style.display = 'none';
+    }
+
+    // Show selected game
+    function showGame(game) {
+      document.getElementById('game-menu').style.display = 'none';
+      document.getElementById('slot-game').style.display = game === 'slot' ? 'block' : 'none';
+      document.getElementById('roulette-game').style.display = game === 'roulette' ? 'block' : 'none';
+      document.getElementById('r6s-game').style.display = game === 'r6s' ? 'block' : 'none';
+    }
+
+    function returnToMenu() {
+      document.getElementById('slot-game').style.display = 'none';
+      document.getElementById('roulette-game').style.display = 'none';
+      document.getElementById('r6s-game').style.display = 'none';
+      document.getElementById('game-menu').style.display = 'block';
+    }
+
+    function backToDashboard() {
+      window.location.href = 'counsel_dashboard.html';
+    }
+  </script>
+</body>
+</html>
